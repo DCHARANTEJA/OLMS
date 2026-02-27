@@ -1,0 +1,90 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In - OCMS</title>
+    <!-- Styles -->
+    <link rel="stylesheet" href="{% static 'frontend_app/css/style.css' %}">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+
+<body>
+
+    <!-- Simple Navbar -->
+    <nav class="navbar" style="border: none; position: absolute;">
+        <div class="container flex-between">
+            <div class="nav-brand">
+                <a href="{% url 'home' %}">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    <span>OCMS</span>
+                </a>
+            </div>
+            <a href="{% url 'home' %}" class="btn btn-outline" style="border: none;">
+                <i class="fa-solid fa-arrow-left" style="margin-right: 8px;"></i> Return Home
+            </a>
+        </div>
+    </nav>
+
+    <!-- Ambient Glows -->
+    <div class="glow-orb" style="top: -10%; left: -10%;"></div>
+    <div class="glow-orb" style="bottom: 10%; right: 10%; background: var(--color-accent); animation-delay: 2s;"></div>
+
+    <main class="auth-wrapper">
+        <div class="auth-box glass-panel animate-fade-up">
+            <div class="auth-header">
+                <h1>Welcome Back</h1>
+                <p class="text-muted">Enter your credentials to access your dashboard</p>
+            </div>
+
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group delay-1">
+                    <label for="email" class="form-label">Email Address</label>
+                    <input type="email" id="email" class="form-control" placeholder="admin@example.com" required>
+                </div>
+
+                <div class="form-group delay-2">
+                    <div class="flex-between mb-1">
+                        <label for="password" class="form-label" style="margin: 0;">Password</label>
+                        <a href="#" class="text-sm text-gradient" style="font-weight: 600;">Forgot Password?</a>
+                    </div>
+                    <input type="password" id="password" class="form-control" placeholder="••••••••" required>
+                </div>
+
+                <div class="form-group delay-3 pt-6" style="padding-top: 1.5rem;">
+                    <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">
+                        Sign In <i class="fa-solid fa-right-to-bracket"></i>
+                    </button>
+                </div>
+            </form>
+
+            <div class="text-center mt-4 text-sm text-muted animate-fade-up delay-3">
+                Don't have an account?
+                <a href="{% url 'register' %}" class="text-gradient hover-underline" style="font-weight: 700;">Create
+                    one</a>
+            </div>
+        </div>
+    </main>
+
+    <script src="{% static 'frontend_app/js/main.js' %}"></script>
+    <script>
+        function handleLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            // Demo logic
+            console.log('Logging in with:', email);
+            localStorage.setItem('access_token', 'fake-jwt-token-for-demo');
+            window.location.href = "{% url 'dashboard' %}";
+        }
+    </script>
+</body>
+
+</html>

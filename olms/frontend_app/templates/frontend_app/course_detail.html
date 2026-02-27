@@ -1,0 +1,288 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Player - OCMS</title>
+    <link rel="stylesheet" href="{% static 'frontend_app/css/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <style>
+        body {
+            overflow: hidden;
+            /* App-like full screen experience */
+            background-color: var(--bg-root);
+        }
+
+        .player-layout {
+            display: flex;
+            height: 100vh;
+        }
+
+        /* Sidebar Syllabus */
+        .syllabus-sidebar {
+            width: 380px;
+            background: var(--bg-surface);
+            border-right: 1px solid var(--border-subtle);
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+            z-index: 20;
+        }
+
+        .syllabus-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border-subtle);
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            background: var(--bg-elevated);
+        }
+
+        .syllabus-content {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 1.5rem;
+        }
+
+        .module-group {
+            margin-bottom: 1.25rem;
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            background: var(--bg-elevated);
+        }
+
+        .module-header {
+            padding: 1rem 1.25rem;
+            background: rgba(255, 255, 255, 0.02);
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--text-primary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .lecture-list {
+            list-style: none;
+        }
+
+        .lecture-link {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.875rem 1.25rem;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            transition: var(--transition-fast);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+        }
+
+        .lecture-link:hover,
+        .lecture-link.active {
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--color-primary);
+        }
+
+        /* Main Video Viewer */
+        .viewer-main {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            background-image: radial-gradient(circle at 50% 30%, rgba(139, 92, 246, 0.05), transparent 60%);
+            position: relative;
+        }
+
+        .viewer-header {
+            padding: 1rem 2.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-subtle);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            background: rgba(10, 10, 10, 0.7);
+            z-index: 10;
+        }
+
+        .viewer-scroll {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 2.5rem;
+        }
+
+        .video-container {
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto 3rem;
+            aspect-ratio: 16/9;
+            background: #000;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-strong);
+            box-shadow: var(--shadow-drop);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .video-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(139, 92, 246, 0.2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .play-button {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background: var(--gradient-brand);
+            color: white;
+            font-size: 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 0 40px rgba(59, 130, 246, 0.5);
+            transition: var(--transition-smooth);
+        }
+
+        .play-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 60px rgba(139, 92, 246, 0.7);
+        }
+
+        .content-card {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: var(--bg-panel);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 3rem;
+            box-shadow: var(--shadow-drop);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="player-layout">
+
+        <!-- Sidebar -->
+        <aside class="syllabus-sidebar">
+            <div class="syllabus-header">
+                <a href="{% url 'dashboard' %}" class="btn btn-outline"
+                    style="padding: 0.5rem 1rem; border-radius: var(--radius-sm);">
+                    <i class="fa-solid fa-arrow-left"></i>
+                </a>
+                <h2 style="font-size: 1.1rem; line-height: 1.3;">{{ course.title|default:"Course Overview" }}</h2>
+            </div>
+
+            <div class="syllabus-content">
+                <div class="mb-4">
+                    <span class="text-xs text-muted font-mono">COURSE SYLLABUS</span>
+                </div>
+
+                {% if modules %}
+                {% for mod in modules %}
+                <div class="module-group animate-fade-up delay-1">
+                    <div class="module-header">
+                        <span>{{ mod.title }}</span>
+                        <i class="fa-solid fa-chevron-down text-muted text-xs"></i>
+                    </div>
+                    <ul class="lecture-list">
+                        {% if mod.lectures %}
+                        {% for lec in mod.lectures %}
+                        <li>
+                            <a href="#" class="lecture-link">
+                                <i class="fa-regular fa-circle-play" style="font-size: 1.1rem;"></i>
+                                <span>{{ lec.title }}</span>
+                            </a>
+                        </li>
+                        {% endfor %}
+                        {% else %}
+                        <li>
+                            <div class="lecture-link text-muted" style="font-style: italic;">No lectures available.
+                            </div>
+                        </li>
+                        {% endif %}
+                    </ul>
+                </div>
+                {% endfor %}
+                {% else %}
+                <div class="text-center p-4">
+                    <i class="fa-solid fa-folder-open text-tertiary mb-2" style="font-size: 2rem;"></i>
+                    <p class="text-muted text-sm">No modules available for this course yet.</p>
+                </div>
+                {% endif %}
+            </div>
+        </aside>
+
+        <!-- Main Viewer -->
+        <main class="viewer-main">
+            <header class="viewer-header">
+                <div class="flex-center" style="gap: 1rem;">
+                    <span class="badge badge-primary">Interactive Player</span>
+                    <span class="text-sm text-secondary">{{ course.title|default:"Course Title" }}</span>
+                </div>
+                <button class="btn btn-primary" style="padding: 0.6rem 1.25rem; font-size: 0.85rem;">
+                    Mark as Complete <i class="fa-solid fa-circle-check" style="margin-left: 0.5rem;"></i>
+                </button>
+            </header>
+
+            <div class="viewer-scroll">
+                {% if course %}
+                <div class="video-container animate-fade-up" style="background: var(--bg-surface);">
+                    <video width="100%" height="100%" controls
+                        style="border-radius: var(--radius-lg); object-fit: cover;">
+                        <source src="{% static 'frontend_app/videos/sample_course.mp4' %}" type="video/mp4">
+                        Your browser does not support HTML video.
+                    </video>
+                </div>
+
+                <div class="content-card animate-fade-up delay-2">
+                    <h1 class="mb-2" style="font-size: 2rem;">Overview & Resources</h1>
+                    <p class="text-secondary mb-4" style="font-size: 1.1rem; line-height: 1.7;">
+                        {{ course.description }}
+                    </p>
+
+                    <div class="grid grid-2 mt-4">
+                        <div
+                            style="padding: 1.5rem; background: rgba(255,255,255,0.02); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);">
+                            <h4 class="mb-1 text-sm text-muted font-mono"><i class="fa-solid fa-file-pdf mr-2"></i>
+                                DOWNLOADS</h4>
+                            <a href="#" class="text-gradient font-bold">Course_Slides_v2.pdf</a>
+                        </div>
+                        <div
+                            style="padding: 1.5rem; background: rgba(255,255,255,0.02); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);">
+                            <h4 class="mb-1 text-sm text-muted font-mono"><i class="fa-solid fa-code mr-2"></i>
+                                REPOSITORY</h4>
+                            <a href="#" class="text-gradient font-bold">GitHub Source Code</a>
+                        </div>
+                    </div>
+                </div>
+                {% else %}
+                <div class="content-card text-center animate-fade-up">
+                    <i class="fa-solid fa-triangle-exclamation text-warning mb-2" style="font-size: 3rem;"></i>
+                    <h1 class="mb-2">Course Not Found</h1>
+                    <p class="text-secondary mb-4">The requested course material does not exist or has been removed.</p>
+                    <a href="{% url 'dashboard' %}" class="btn btn-outline">Return to Dashboard</a>
+                </div>
+                {% endif %}
+            </div>
+        </main>
+
+    </div>
+</body>
+
+</html>

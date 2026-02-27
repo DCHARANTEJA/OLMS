@@ -1,0 +1,98 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account - OCMS</title>
+    <!-- Styles -->
+    <link rel="stylesheet" href="{% static 'frontend_app/css/style.css' %}">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+
+<body>
+
+    <!-- Simple Navbar -->
+    <nav class="navbar" style="border: none; position: absolute;">
+        <div class="container flex-between">
+            <div class="nav-brand">
+                <a href="{% url 'home' %}">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    <span>OCMS</span>
+                </a>
+            </div>
+            <a href="{% url 'home' %}" class="btn btn-outline" style="border: none;">
+                <i class="fa-solid fa-arrow-left" style="margin-right: 8px;"></i> Return Home
+            </a>
+        </div>
+    </nav>
+
+    <!-- Ambient Glows -->
+    <div class="glow-orb" style="top: 20%; right: -10%;"></div>
+    <div class="glow-orb" style="bottom: 10%; left: -10%; background: var(--color-accent); animation-delay: 3s;"></div>
+
+    <main class="auth-wrapper">
+        <div class="auth-box glass-panel animate-fade-up">
+            <div class="auth-header">
+                <h1>Join the Future</h1>
+                <p class="text-muted">Create an account to unlock premium courses</p>
+            </div>
+
+            <form id="registerForm" onsubmit="handleRegister(event)">
+                <div class="form-group delay-1">
+                    <label for="name" class="form-label">Full Name</label>
+                    <input type="text" id="name" class="form-control" placeholder="John Doe" required>
+                </div>
+
+                <div class="form-group delay-1">
+                    <label for="email" class="form-label">Email Address</label>
+                    <input type="email" id="email" class="form-control" placeholder="admin@example.com" required>
+                </div>
+
+                <div class="form-group delay-2">
+                    <label for="role" class="form-label">Account Type</label>
+                    <select id="role" class="form-control"
+                        style="appearance: none; background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23FFFFFF%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E'); background-repeat: no-repeat, repeat; background-position: right .7em top 50%, 0 0; background-size: .65em auto, 100%;"
+                        required>
+                        <option value="student">Student</option>
+                        <option value="instructor">Instructor</option>
+                    </select>
+                </div>
+
+                <div class="form-group delay-2">
+                    <label for="password" class="form-label">Password</label>
+                    <input type="password" id="password" class="form-control" placeholder="••••••••" required>
+                </div>
+
+                <div class="form-group delay-3 pt-6" style="padding-top: 1rem;">
+                    <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">
+                        Create Account <i class="fa-solid fa-user-plus"></i>
+                    </button>
+                </div>
+            </form>
+
+            <div class="text-center mt-4 text-sm text-muted animate-fade-up delay-3">
+                Already have an account?
+                <a href="{% url 'login' %}" class="text-gradient hover-underline" style="font-weight: 700;">Sign in
+                    instead</a>
+            </div>
+        </div>
+    </main>
+
+    <script src="{% static 'frontend_app/js/main.js' %}"></script>
+    <script>
+        function handleRegister(e) {
+            e.preventDefault();
+            // Demo logic
+            alert('Registration simulated successfully! Redirecting to login.');
+            window.location.href = "{% url 'login' %}";
+        }
+    </script>
+</body>
+
+</html>

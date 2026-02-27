@@ -1,0 +1,160 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - OCMS</title>
+    <link rel="stylesheet" href="{% static 'frontend_app/css/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+
+<body>
+
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <a href="{% url 'dashboard' %}" class="nav-brand mb-6" style="margin-bottom: 3rem; display: flex;">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <span>OCMS</span>
+            </a>
+
+            <nav class="grid gap-2" style="gap: 0.5rem;">
+                <a href="{% url 'dashboard' %}" class="btn btn-outline"
+                    style="justify-content: flex-start; border: none; background: rgba(59, 130, 246, 0.1); color: var(--color-primary);">
+                    <i class="fa-solid fa-house" style="width: 24px;"></i> Home
+                </a>
+                <a href="{% url 'courses' %}" class="btn btn-outline"
+                    style="justify-content: flex-start; border: none;">
+                    <i class="fa-solid fa-book-open" style="width: 24px;"></i> Browse
+                </a>
+                <a href="{% url 'enrollments' %}" class="btn btn-outline"
+                    style="justify-content: flex-start; border: none;">
+                    <i class="fa-solid fa-graduation-cap" style="width: 24px;"></i> Enrollments
+                </a>
+                <a href="{% url 'reviews' %}" class="btn btn-outline"
+                    style="justify-content: flex-start; border: none;">
+                    <i class="fa-solid fa-star" style="width: 24px;"></i> Reviews
+                </a>
+                <a href="#" class="btn btn-outline" style="justify-content: flex-start; border: none;">
+                    <i class="fa-solid fa-chart-line" style="width: 24px;"></i> Analytics
+                </a>
+                <a href="#" class="btn btn-outline" style="justify-content: flex-start; border: none;">
+                    <i class="fa-solid fa-gear" style="width: 24px;"></i> Settings
+                </a>
+
+                <div style="margin-top: 4rem;">
+                    <button onclick="logout()" class="btn btn-outline text-muted"
+                        style="justify-content: flex-start; border: none; width: 100%;">
+                        <i class="fa-solid fa-right-from-bracket" style="width: 24px;"></i> Sign Out
+                    </button>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Topbar (Title + User Profile) -->
+            <header class="flex-between mb-6 animate-fade-up">
+                <div>
+                    <h2>Welcome back, Student!</h2>
+                    <p class="text-muted text-sm mt-1">Here is your learning summary for today.</p>
+                </div>
+
+                <div class="flex-center" style="gap: 1.5rem;">
+                    <i class="fa-regular fa-bell"
+                        style="font-size: 1.25rem; color: var(--text-secondary); cursor: pointer; transition: color 0.2s;"
+                        onmouseover="this.style.color='var(--color-primary)'"
+                        onmouseout="this.style.color='var(--text-secondary)'"></i>
+                    <div
+                        style="width: 44px; height: 44px; border-radius: var(--radius-full); background: var(--gradient-brand); display: flex; align-items: center; justify-content: center; font-weight: 700; color: white; cursor: pointer; box-shadow: var(--shadow-glow);">
+                        S</div>
+                </div>
+            </header>
+
+            <!-- Summary Metrics -->
+            <div class="grid grid-3 mb-6">
+                <!-- Stat 1 -->
+                <div class="card glass-panel animate-fade-up delay-1"
+                    style="border-top: 3px solid var(--color-primary);">
+                    <div class="text-sm text-muted mb-1 font-mono">AVAILABLE COURSES</div>
+                    <div class="text-gradient" style="font-size: 2.5rem; font-weight: 800; line-height: 1;">
+                        {{ courses_count|default:"0" }}
+                    </div>
+                </div>
+                <!-- Stat 2 -->
+                <div class="card glass-panel animate-fade-up delay-2"
+                    style="border-top: 3px solid var(--color-warning);">
+                    <div class="text-sm text-muted mb-1 font-mono">COMPLETED LESSONS</div>
+                    <div style="font-size: 2.5rem; font-weight: 800; line-height: 1;">0</div>
+                </div>
+                <!-- Stat 3 -->
+                <div class="card glass-panel animate-fade-up delay-3"
+                    style="border-top: 3px solid var(--color-accent);">
+                    <div class="text-sm text-muted mb-1 font-mono">HOURS LEARNED</div>
+                    <div style="font-size: 2.5rem; font-weight: 800; line-height: 1;">0<span class="text-muted text-sm"
+                            style="font-weight: 500;">h</span></div>
+                </div>
+            </div>
+
+            <!-- Active Courses -->
+            <div class="flex-between mb-4 animate-fade-up delay-3">
+                <h3 style="font-size: 1.5rem;">Continue Learning</h3>
+                <a href="{% url 'courses' %}" class="text-gradient text-sm" style="font-weight: 600;">View All
+                    &rarr;</a>
+            </div>
+
+            <div class="grid grid-2">
+                {% if enrolled_courses %}
+                {% for course in enrolled_courses %}
+                <div class="card card-interactive glass-panel animate-fade-up delay-3">
+                    <div class="flex-between mb-4">
+                        <div
+                            style="width: 50px; height: 50px; border-radius: var(--radius-md); background: rgba(16, 185, 129, 0.1); display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">
+                            🚀
+                        </div>
+                        <span class="badge badge-success">{{ course.level|default:"Beginner" }}</span>
+                    </div>
+                    <h4 class="mb-1">{{ course.title }}</h4>
+                    <div class="flex-between mt-2 mb-1 text-xs text-muted">
+                        <span>Progress</span>
+                        <span>0%</span>
+                    </div>
+                    <div
+                        style="width: 100%; height: 6px; background: rgba(255,255,255,0.1); border-radius: var(--radius-full); overflow: hidden; margin-bottom: 1.5rem;">
+                        <div
+                            style="width: 0%; height: 100%; background: var(--color-primary); border-radius: var(--radius-full);">
+                        </div>
+                    </div>
+                    <a href="{% url 'course_detail' course.id %}" class="btn btn-primary" style="margin-top: auto;">
+                        Resume Course <i class="fa-solid fa-play" style="margin-left: 0.5rem; font-size: 0.8rem;"></i>
+                    </a>
+                </div>
+                {% endfor %}
+                {% else %}
+                <div class="card glass-panel animate-fade-up delay-3"
+                    style="grid-column: 1 / -1; padding: 3rem; text-align: center;">
+                    <i class="fa-solid fa-book-open text-muted mb-2" style="font-size: 2.5rem; opacity: 0.5;"></i>
+                    <h4>No current enrollments</h4>
+                    <p class="text-muted text-sm mt-1 mb-4">You haven't enrolled in any courses yet. Start exploring our
+                        catalog to begin.</p>
+                    <a href="{% url 'courses' %}" class="btn btn-outline">Explore Courses</a>
+                </div>
+                {% endif %}
+            </div>
+        </main>
+    </div>
+
+    <script src="{% static 'frontend_app/js/main.js' %}"></script>
+    <script>
+        if (!localStorage.getItem('access_token')) {
+            alert('Please login first to access the dashboard.');
+            window.location.href = "{% url 'login' %}";
+        }
+    </script>
+</body>
+
+</html>

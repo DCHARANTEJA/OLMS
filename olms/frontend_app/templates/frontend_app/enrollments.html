@@ -1,0 +1,129 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Learning Journey - OCMS</title>
+    <link rel="stylesheet" href="{% static 'frontend_app/css/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+
+<body>
+
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <a href="{% url 'dashboard' %}" class="nav-brand mb-6" style="margin-bottom: 3rem; display: flex;">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <span>OCMS</span>
+            </a>
+
+            <nav class="grid gap-2" style="gap: 0.5rem;">
+                <a href="{% url 'dashboard' %}" class="btn btn-outline"
+                    style="justify-content: flex-start; border: none;">
+                    <i class="fa-solid fa-house" style="width: 24px;"></i> Home
+                </a>
+                <a href="{% url 'courses' %}" class="btn btn-outline"
+                    style="justify-content: flex-start; border: none;">
+                    <i class="fa-solid fa-book-open" style="width: 24px;"></i> Browse
+                </a>
+                <a href="{% url 'enrollments' %}" class="btn btn-outline"
+                    style="justify-content: flex-start; border: none; background: rgba(59, 130, 246, 0.1); color: var(--color-primary);">
+                    <i class="fa-solid fa-graduation-cap" style="width: 24px;"></i> Enrollments
+                </a>
+                <a href="{% url 'reviews' %}" class="btn btn-outline"
+                    style="justify-content: flex-start; border: none;">
+                    <i class="fa-solid fa-star" style="width: 24px;"></i> Reviews
+                </a>
+                <a href="#" class="btn btn-outline" style="justify-content: flex-start; border: none;">
+                    <i class="fa-solid fa-chart-line" style="width: 24px;"></i> Analytics
+                </a>
+                <a href="#" class="btn btn-outline" style="justify-content: flex-start; border: none;">
+                    <i class="fa-solid fa-gear" style="width: 24px;"></i> Settings
+                </a>
+
+                <div style="margin-top: 4rem;">
+                    <button onclick="logout()" class="btn btn-outline text-muted"
+                        style="justify-content: flex-start; border: none; width: 100%;">
+                        <i class="fa-solid fa-right-from-bracket" style="width: 24px;"></i> Sign Out
+                    </button>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="mb-6 animate-fade-up">
+                <span class="badge badge-primary mb-2">Track Progress</span>
+                <h1 style="font-size: 2.5rem; letter-spacing: -0.02em;">My Learning Journey</h1>
+                <p class="text-secondary mt-1">Resume your active courses or review completed materials.</p>
+            </header>
+
+            <div class="grid" style="gap: 1rem;">
+                {% if enrollments %}
+                {% for enum in enrollments %}
+                <div class="card glass-panel flex-between animate-fade-up delay-1">
+                    <div style="display: flex; gap: 1.5rem; align-items: center;">
+                        <div
+                            style="width: 70px; height: 70px; border-radius: var(--radius-md); background: var(--gradient-brand); display: flex; align-items: center; justify-content: center; font-size: 2rem; box-shadow: var(--shadow-glow);">
+                            🎓
+                        </div>
+                        <div>
+                            <h3 class="mb-1" style="font-size: 1.25rem;">
+                                {{ enum.course_obj.title|default:"Course" }}
+                            </h3>
+                            <div class="text-sm text-secondary font-mono flex-center"
+                                style="justify-content: flex-start; gap: 1rem;">
+                                <span>
+                                    Status:
+                                    {% if enum.status == 'completed' %}
+                                    <span class="text-gradient font-bold"
+                                        style="background: linear-gradient(135deg, #10b981, #34d399); -webkit-background-clip: text;">COMPLETED</span>
+                                    {% else %}
+                                    <span style="color: var(--color-primary); font-weight: 700;">IN PROGRESS</span>
+                                    {% endif %}
+                                </span>
+                                <span style="color: var(--border-strong);">|</span>
+                                <span>Enrolled: {{ enum.enrolled_at|date:"M d, Y" }}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    {% if enum.course_obj %}
+                    <a href="{% url 'course_detail' enum.course_obj.id %}" class="btn btn-outline"
+                        style="padding: 0.75rem 1.5rem;">
+                        {% if enum.status == 'completed' %}Review Material{% else %}Continue Learning{% endif %} <i
+                            class="fa-solid fa-arrow-right" style="margin-left:8px;"></i>
+                    </a>
+                    {% endif %}
+                </div>
+                {% endfor %}
+                {% else %}
+                <div class="card glass-panel flex-center"
+                    style="grid-column: 1 / -1; min-height: 400px; flex-direction: column; text-align: center;">
+                    <i class="fa-solid fa-compass text-tertiary mb-4" style="font-size: 4rem; opacity: 0.5;"></i>
+                    <h2 class="mb-2">Your journey awaits</h2>
+                    <p class="text-secondary mb-6" style="max-width: 400px;">It looks like you haven't enrolled in any
+                        courses yet. Explore our extensive catalog to get started.</p>
+                    <a href="{% url 'courses' %}" class="btn btn-primary px-8">Browse Catalog <i
+                            class="fa-solid fa-magnifying-glass" style="margin-left: 8px;"></i></a>
+                </div>
+                {% endif %}
+            </div>
+        </main>
+    </div>
+
+    <script src="{% static 'frontend_app/js/main.js' %}"></script>
+    <script>
+        if (!localStorage.getItem('access_token')) {
+            alert('Please login first to view your enrollments.');
+            window.location.href = "{% url 'login' %}";
+        }
+    </script>
+</body>
+
+</html>

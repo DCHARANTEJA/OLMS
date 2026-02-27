@@ -1,0 +1,126 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Catalog - OCMS</title>
+    <!-- Styles -->
+    <link rel="stylesheet" href="{% static 'frontend_app/css/style.css' %}">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+
+<body>
+
+    <!-- Ambient Glow -->
+    <div class="glow-orb" style="top: 0%; left: 30%; width: 800px; height: 800px;"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container flex-between">
+            <div class="nav-brand">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <a href="{% url 'home' %}"><span>OCMS</span></a>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="{% url 'home' %}">Home</a></li>
+                <li><a href="{% url 'courses' %}" class="active">Courses</a></li>
+                <li><a href="{% url 'reviews' %}">Reviews</a></li>
+                <li><a href="{% url 'enrollments' %}">Enrollments</a></li>
+            </ul>
+
+            <div class="nav-auth">
+                <a href="{% url 'dashboard' %}" class="btn btn-outline" style="padding: 0.5rem 1rem;">
+                    Dashboard <i class="fa-solid fa-user" style="margin-left: 0.5rem;"></i>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header & Search -->
+    <main style="padding-top: 8rem; position: relative;">
+        <div class="container text-center animate-fade-up">
+            <span class="badge badge-primary mb-2">Explore the Catalog</span>
+            <h1 class="hero-title mb-1">Discover <span class="text-gradient">Premium Courses</span></h1>
+            <p class="text-secondary mb-6" style="max-width: 600px; margin: 0 auto;">
+                Upgrade your skills with our industry-leading classes. Search thousands of cutting-edge tech courses.
+            </p>
+
+            <div style="max-width: 650px; margin: 0 auto; position: relative;" class="delay-1">
+                <i class="fa-solid fa-magnifying-glass"
+                    style="position: absolute; left: 1.5rem; top: 50%; transform: translateY(-50%); color: var(--text-tertiary); font-size: 1.25rem;"></i>
+                <input type="text" class="form-control" placeholder="What do you want to learn today?"
+                    style="padding: 1.25rem 1.25rem 1.25rem 3.5rem; border-radius: var(--radius-full); font-size: 1.1rem; box-shadow: var(--shadow-drop);">
+                <button class="btn btn-primary"
+                    style="position: absolute; right: 0.5rem; top: 0.5rem; bottom: 0.5rem; padding: 0 1.5rem;">Search</button>
+            </div>
+        </div>
+
+        <!-- Course Grid -->
+        <div class="container py-8">
+            <div class="grid grid-3 delay-3 animate-fade-up">
+                {% if courses %}
+                {% for course in courses %}
+                <div class="card glass-panel" style="padding: 0; display: flex; flex-direction: column;">
+                    <!-- Thumbnail Area -->
+                    <div
+                        style="height: 200px; background: var(--gradient-glow); display: flex; align-items: center; justify-content: center; font-size: 4rem; position: relative;">
+                        📚
+                        <div style="position: absolute; top: 1rem; right: 1rem;">
+                            <span class="badge badge-success">{{ course.level }}</span>
+                        </div>
+                    </div>
+
+                    <!-- Content Area -->
+                    <div style="padding: 1.5rem; display: flex; flex-direction: column; flex-grow: 1;">
+                        <h3 style="font-size: 1.25rem; margin-bottom: 0.5rem; line-height: 1.3;">{{ course.title }}</h3>
+                        <p class="text-muted text-sm" style="margin-bottom: 1.5rem; flex-grow: 1;">
+                            {{ course.description|truncatechars:120 }}
+                        </p>
+
+                        <!-- Footer -->
+                        <div class="flex-between"
+                            style="padding-top: 1rem; border-top: 1px solid var(--border-subtle); margin-bottom: 1.5rem;">
+                            <div class="text-xs text-muted">
+                                <i class="fa-solid fa-clock" style="margin-right: 4px;"></i> Self Paced
+                            </div>
+                            <div class="text-gradient" style="font-weight: 800; font-size: 1.1rem;">
+                                ${{ course.price }}
+                            </div>
+                        </div>
+
+                        <a href="{% url 'course_detail' course.id %}" class="btn btn-outline" style="width: 100%;">
+                            View Syllabus
+                        </a>
+                    </div>
+                </div>
+                {% endfor %}
+                {% else %}
+                <div class="card glass-panel" style="grid-column: 1 / -1; padding: 4rem 2rem; text-align: center;">
+                    <i class="fa-solid fa-satellite-dish mb-2"
+                        style="font-size: 3rem; color: var(--text-tertiary);"></i>
+                    <h3 class="mb-1">No courses found</h3>
+                    <p class="text-muted text-sm">We are currently updating our catalog. Please check back later.</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </main>
+
+    <script src="{% static 'frontend_app/js/main.js' %}"></script>
+    <script>
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 20) nav.classList.add('scrolled');
+            else nav.classList.remove('scrolled');
+        });
+    </script>
+</body>
+
+</html>

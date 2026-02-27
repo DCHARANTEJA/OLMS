@@ -1,0 +1,139 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OCMS - Ultra Premium Online Learning</title>
+    
+    <!-- Meta Descriptions -->
+    <meta name="description" content="Unlock your potential with OCMS, the industry-leading platform for high-quality online learning, immersive dashboards, and interactive coursework.">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="{% static 'frontend_app/css/style.css' %}">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts Preconnects via CSS but good to have here too -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+
+<body>
+
+    <!-- Ambient Background Glow -->
+    <div class="glow-orb" style="top: 10%; left: 20%;"></div>
+    <div class="glow-orb" style="bottom: -20%; right: -10%; background: var(--color-accent); animation-delay: 5s;"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container flex-between">
+            <div class="nav-brand">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <span>OCMS</span>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="{% url 'home' %}" class="active">Home</a></li>
+                <li><a href="{% url 'courses' %}">Courses</a></li>
+                <li><a href="{% url 'reviews' %}">Reviews</a></li>
+                <li><a href="{% url 'enrollments' %}">Enrollments</a></li>
+            </ul>
+
+            <!-- Auth Buttons -->
+            <div class="nav-auth" id="nav-auth-container">
+                <a href="{% url 'login' %}" class="btn btn-outline" style="padding: 0.6rem 1.2rem;">Sign In</a>
+                <a href="{% url 'register' %}" class="btn btn-primary" style="padding: 0.6rem 1.2rem;">Get Started</a>
+            </div>
+
+            <!-- Logged In User Menu (Hidden by default, controlled by JS in main.js) -->
+            <div class="nav-auth" id="nav-user-menu" style="display: none;">
+                <a href="{% url 'dashboard' %}" class="btn btn-outline" style="padding: 0.6rem 1.2rem;">Dashboard</a>
+                <button onclick="logout()" class="btn btn-primary" style="padding: 0.6rem 1.2rem;">Sign Out</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <main>
+        <section class="hero-section container">
+            <div class="hero-content animate-fade-up">
+                <div class="flex-center mb-4">
+                    <span class="badge badge-primary">✨ Introducing OCMS 2.0</span>
+                </div>
+                <h1 class="hero-title">
+                    Master your future with <br />
+                    <span class="text-gradient">Limitless Learning</span>
+                </h1>
+                <p class="hero-subtitle delay-1">
+                    Experience an immersive educational platform engineered to elevate your skills through interactive modules, real-time analytics, and world-class curricula.
+                </p>
+                
+                <div class="flex-center" style="gap: 1.5rem; margin-top: 2rem;">
+                    <a href="{% url 'courses' %}" class="btn btn-primary delay-2" style="padding: 1rem 2rem; font-size: 1.1rem;">
+                        Explore Catalog <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                    <a href="{% url 'register' %}" class="btn btn-outline delay-2" style="padding: 1rem 2rem; font-size: 1.1rem;">
+                        Start Free Trial
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Hero Showcase Image / Cards -->
+            <div class="grid grid-3 delay-3" style="margin-top: 6rem; opacity: 0; animation: fadeUp 1s ease 0.6s forwards;">
+                
+                <!-- Card 1 -->
+                <div class="card glass-panel" style="text-align: left; padding: 2rem;">
+                    <div class="flex-between mb-2">
+                        <i class="fa-solid fa-chart-line" style="font-size: 2rem; color: var(--color-primary);"></i>
+                        <span class="badge badge-success">Top Rated</span>
+                    </div>
+                    <h3 class="mb-1">Advanced Python Architecture</h3>
+                    <p class="text-muted text-sm mb-4">Master complex design patterns and build scalable robust applications.</p>
+                    <a href="{% url 'courses' %}" class="text-gradient text-sm" style="font-weight: 600;">View Syllabus &rarr;</a>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="card glass-panel" style="text-align: left; padding: 2rem; transform: translateY(-30px); border-color: var(--border-focus); box-shadow: var(--shadow-glow);">
+                    <div class="flex-between mb-2">
+                        <i class="fa-brands fa-react" style="font-size: 2rem; color: #61DAFB;"></i>
+                        <span class="badge badge-primary">Trending</span>
+                    </div>
+                    <h3 class="mb-1">Modern React State</h3>
+                    <p class="text-muted text-sm mb-4">Deep dive into hooks, context, and enterprise level state management.</p>
+                    <a href="{% url 'courses' %}" class="text-gradient text-sm" style="font-weight: 600;">View Syllabus &rarr;</a>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="card glass-panel" style="text-align: left; padding: 2rem;">
+                    <div class="flex-between mb-2">
+                        <i class="fa-solid fa-shield-halved" style="font-size: 2rem; color: var(--color-warning);"></i>
+                        <span class="badge badge-warning">New</span>
+                    </div>
+                    <h3 class="mb-1">Cybersecurity Foundations</h3>
+                    <p class="text-muted text-sm mb-4">Learn the core principles of network security and ethical hacking.</p>
+                    <a href="{% url 'courses' %}" class="text-gradient text-sm" style="font-weight: 600;">View Syllabus &rarr;</a>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Scripts -->
+    <script src="{% static 'frontend_app/js/main.js' %}"></script>
+    <script>
+        // Simple scroll effect for navbar
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if(window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+
+</html>
